@@ -1,4 +1,3 @@
-
 backend:
   name: turbo-github
   turbo_site_id: 1fad6180-68bf-4729-8054-f47cd8b9cc1d
@@ -6,22 +5,34 @@ backend:
 media_folder: "images/creations"
 public_folder: "/images/creations"
 
-
-
 collections:
   - name: "creations"
     label: "Les créations"
-    folder: "content/creations"
-    create: true
-    slug: "{{slug}}"
-    fields:
-      - label: "Nom de la création"
-        name: "title"
-        widget: "string"
-      - label: "Photo"
-        name: "image"
-        widget: "image"
-      - label: "Description"
-        name: "body"
-        widget: "text"
-        required: false
+    files:
+      - name: "galerie"
+        label: "Galerie des créations"
+        file: "content/creations.json"
+        fields:
+          - label: "Créations"
+            name: "items"
+            widget: "list"
+            summary: "{{fields.title}}"
+            fields:
+              - label: "Nom de la création"
+                name: "title"
+                widget: "string"
+              - label: "Rubrique"
+                name: "category"
+                widget: "select"
+                options:
+                  - { label: "Lumières", value: "lumiere" }
+                  - { label: "Décorations", value: "decoration" }
+                  - { label: "Divers", value: "divers" }
+                  - { label: "Évènements à venir", value: "evenements" }
+              - label: "Photo"
+                name: "image"
+                widget: "image"
+              - label: "Description"
+                name: "description"
+                widget: "text"
+                required: false
