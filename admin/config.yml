@@ -1,3 +1,28 @@
+
 backend:
   name: turbo-github
   turbo_site_id: 1fad6180-68bf-4729-8054-f47cd8b9cc1d
+
+media_folder: "images/creations"
+public_folder: "/images/creations"
+
+media_library:
+  name: default
+
+collections:
+  - name: "creations"
+    label: "Les créations"
+    folder: "content/creations"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - label: "Nom de la création"
+        name: "title"
+        widget: "string"
+      - label: "Photo"
+        name: "image"
+        widget: "image"
+      - label: "Description"
+        name: "body"
+        widget: "text"
+        required: false
