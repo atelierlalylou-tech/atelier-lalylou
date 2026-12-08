@@ -78,6 +78,22 @@
     footer small{color:#d2c4b1}
     footer a{color:#e6d5bd;text-decoration:none}
     .footer-tag{font-family:var(--serif);font-style:italic;color:#d9bd98}
+
+    .category-card{cursor:pointer;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+    .category-card:hover,.category-card:focus-visible{transform:translateY(-3px);border-color:var(--sage);box-shadow:var(--shadow);outline:none}
+    .category-card[aria-pressed="true"]{border-color:var(--sage-dark);box-shadow:0 0 0 2px rgba(83,99,78,.16)}
+    .gallery-results{margin-top:34px}
+    .gallery-status{text-align:center;color:var(--muted);font-size:14px}
+    .creation-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+    .creation-item{overflow:hidden;background:var(--paper);border:1px solid var(--line);border-radius:5px}
+    .creation-item img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--sand)}
+    .creation-item-copy{padding:18px 20px}
+    .creation-item h3{font-size:23px;margin:0 0 8px}
+    .creation-item p{font-size:14px;color:var(--muted);margin:0}
+    .filter-reset{display:block;margin:20px auto 0;border:1px solid var(--line);background:transparent;color:var(--deep);padding:9px 16px;border-radius:999px;cursor:pointer}
+    @media(max-width:800px){.creation-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:520px){.creation-grid{grid-template-columns:1fr}}
+
     @media(max-width:800px){
       .hero-grid,.intro-grid,.contact-grid{grid-template-columns:1fr;gap:42px}
       .hero{padding-top:30px}.hero-copy{text-align:center}.lead{margin-inline:auto}
@@ -197,6 +213,9 @@
             <p>Retrouvez ici les prochaines dates et occasions de rencontrer l’Atelier Lalylou.</p>
           </article>
         </div>
+        <div class="gallery-results" id="galleryResults" aria-live="polite">
+          <p class="gallery-status">Choisissez une rubrique pour découvrir les créations.</p>
+        </div>
       </div>
     </section>
 
@@ -255,7 +274,81 @@
       const subject = encodeURIComponent("Message depuis le site Atelier Lalylou");
       const body = encodeURIComponent("Nom : " + data.get("name") + "\nE-mail : " + data.get("email") + "\n\n" + data.get("message"));
       window.location.href = "mailto:" + EMAIL_ATELIER + "?subject=" + subject + "&body=" + body;
+
     });
+
+    // Galerie alimentée par le fichier content/creations.json géré depuis l'administration.
+    const CREATIONS_DATA_URL = "https://raw.githubusercontent.com/atelierlalylou-tech/atelier-lalylou/main/content/creations.json";
+    const galleryResults = document.getElementById("galleryResults");
+    const categoryCards = Array.from(document.querySelectorAll(".category-card"));
+    let allCreations = [];
+
+    function showCreations(category) {
+      categoryCards.forEach(card => {
+        const selected = card.dataset.category === category;
+        card.setAttribute("aria-pressed", selected ? "true" : "false");
+      });
+      const items = allCreations.filter(item => item.category === category);
+      const heading = categoryCards.find(card => card.dataset.category === category);
+      const headingText = heading ? heading.querySelector("h3").textContent : "Les créations";
+      if (!items.length) {
+        galleryResults.innerHTML = '<p class="gallery-status">Aucune photo pour cette rubrique pour le moment.</p>';
+        return;
+      }
+      const grid = document.createElement("div");
+      grid.className = "creation-grid";
+      items.forEach(item => {
+        const article = document.createElement("article");
+        article.className = "creation-item";
+        const img = document.createElement("img");
+        img.loading = "lazy";
+        img.alt = item.title || "Création Atelier Lalylou";
+        img.src = item.image || "";
+        const copy = document.createElement("div");
+        copy.className = "creation-item-copy";
+        const title = document.createElement("h3");
+        title.textContent = item.title || "Création Atelier Lalylou";
+        copy.appendChild(title);
+        if (item.description) {
+          const description = document.createElement("p");
+          description.textContent = item.description;
+          copy.appendChild(description);
+        }
+        article.append(img, copy);
+        grid.appendChild(article);
+      });
+      galleryResults.replaceChildren(grid);
+      const label = document.createElement("p");
+      label.className = "gallery-status";
+      label.textContent = headingText;
+      galleryResults.prepend(label);
+    }
+
+    async function loadCreations() {
+      try {
+        const response = await fetch(CREATIONS_DATA_URL + "?v=" + Date.now());
+        if (!response.ok) throw new Error("Fichier de créations introuvable");
+        const data = await response.json();
+        allCreations = Array.isArray(data.items) ? data.items : [];
+        categoryCards.forEach(card => {
+          card.addEventListener("click", () => showCreations(card.dataset.category));
+          card.addEventListener("keydown", event => {
+            if (event.key === "Enter" || event.key === " ") {
+              event.preventDefault();
+              showCreations(card.dataset.category);
+            }
+          });
+        });
+      } catch (error) {
+        galleryResults.innerHTML = '<p class="gallery-status">La galerie sera disponible dès que le fichier des créations sera configuré dans l’administration.</p>';
+        categoryCards.forEach(card => {
+          card.addEventListener("click", () => {
+            galleryResults.innerHTML = '<p class="gallery-status">Les photos de cette rubrique seront affichées ici après la configuration de la galerie.</p>';
+          });
+        });
+      }
+    }
+    loadCreations();
   </script>
 </body>
 </html>
