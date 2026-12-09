@@ -263,7 +263,7 @@
     </div>
   </footer>
 
-  <script>
+    <script>
     const EMAIL_ATELIER = "atelierlalylou@gmail.com";
     document.getElementById("year").textContent = new Date().getFullYear();
     document.getElementById("contactForm").addEventListener("submit", function(e){
@@ -272,21 +272,12 @@
       const subject = encodeURIComponent("Message depuis le site Atelier Lalylou");
       const body = encodeURIComponent("Nom : " + data.get("name") + "\nE-mail : " + data.get("email") + "\n\n" + data.get("message"));
       window.location.href = "mailto:" + EMAIL_ATELIER + "?subject=" + subject + "&body=" + body;
-
     });
 
-        // Galerie alimentée par le fichier content/creations.json géré depuis l'administration.
-    const GITHUB_RAW_BASE = "https://raw.githubusercontent.com/atelierlalylou-tech/atelier-lalylou/main";
-    const CREATIONS_DATA_URL = GITHUB_RAW_BASE + "/content/creations.json";
+    const CREATIONS_DATA_URL = "/content/creations.json";
     const galleryResults = document.getElementById("galleryResults");
     const categoryCards = Array.from(document.querySelectorAll(".category-card"));
     let allCreations = [];
-
-    function resolveImageUrl(path) {
-      if (!path) return "";
-      if (path.startsWith("http")) return path;
-      return GITHUB_RAW_BASE + (path.startsWith("/") ? path : "/" + path);
-    }
 
     function showCreations(category) {
       categoryCards.forEach(card => {
@@ -308,7 +299,7 @@
         const img = document.createElement("img");
         img.loading = "lazy";
         img.alt = item.title || "Création Atelier Lalylou";
-        img.src = resolveImageUrl(item.image);
+        img.src = item.image || "";
         const copy = document.createElement("div");
         copy.className = "creation-item-copy";
         const title = document.createElement("h3");
@@ -342,12 +333,11 @@
     async function loadCreations() {
       try {
         const response = await fetch(CREATIONS_DATA_URL + "?v=" + Date.now());
-        if (!response.ok) throw new Error("Fichier de créations introuvable");
+        if (!response.ok) throw new Error("Fichier introuvable");
         const data = await response.json();
         allCreations = Array.isArray(data.items) ? data.items : [];
       } catch (err) {
         console.error(err);
-        galleryResults.innerHTML = '<p class="gallery-status">Impossible de charger les créations pour le moment.</p>';
       }
     }
 
@@ -355,4 +345,9 @@
   </script>
 </body>
 </html>
+
+    
+  
+  
+      
 
