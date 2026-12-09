@@ -263,16 +263,25 @@
     </div>
   </footer>
 
-    <script>
+  <script>
     const EMAIL_ATELIER = "atelierlalylou@gmail.com";
-    document.getElementById("year").textContent = new Date().getFullYear();
-    document.getElementById("contactForm").addEventListener("submit", function(e){
-      e.preventDefault();
-      const data = new FormData(this);
-      const subject = encodeURIComponent("Message depuis le site Atelier Lalylou");
-      const body = encodeURIComponent("Nom : " + data.get("name") + "\nE-mail : " + data.get("email") + "\n\n" + data.get("message"));
-      window.location.href = "mailto:" + EMAIL_ATELIER + "?subject=" + subject + "&body=" + body;
-    });
+    const yearEl = document.getElementById("year");
+    if (yearEl) {
+      yearEl.textContent = new Date().getFullYear();
+    }
+
+    const contactForm = document.getElementById("contactForm");
+    if (contactForm) {
+      contactForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        const data = new FormData(this);
+        const subject = encodeURIComponent("Message depuis le site Atelier Lalylou");
+        const body = encodeURIComponent(
+          `Nom : ${data.get("name")}\nE-mail : ${data.get("email")}\n\n${data.get("message")}`
+        );
+        window.location.href = `mailto:${EMAIL_ATELIER}?subject=${subject}&body=${body}`;
+      });
+    }
 
     const CREATIONS_DATA_URL = "/content/creations.json";
     const galleryResults = document.getElementById("galleryResults");
@@ -280,49 +289,61 @@
     let allCreations = [];
 
     function showCreations(category) {
-      categoryCards.forEach(card => {
+      if (!galleryResults) return;
+
+      categoryCards.forEach((card) => {
         const selected = card.dataset.category === category;
         card.setAttribute("aria-pressed", selected ? "true" : "false");
       });
-      const items = allCreations.filter(item => item.category === category);
-      const heading = categoryCards.find(card => card.dataset.category === category);
-      const headingText = heading ? heading.querySelector("h3").textContent : "Les créations";
+
+      const items = allCreations.filter((item) => item.category === category);
+      const heading = categoryCards.find((card) => card.dataset.category === category);
+      const headingText = heading ? heading.querySelector("h3")?.textContent : "Les créations";
+
       if (!items.length) {
         galleryResults.innerHTML = '<p class="gallery-status">Aucune photo pour cette rubrique pour le moment.</p>';
         return;
       }
+
       const grid = document.createElement("div");
       grid.className = "creation-grid";
-      items.forEach(item => {
+
+      items.forEach((item) => {
         const article = document.createElement("article");
         article.className = "creation-item";
+
         const img = document.createElement("img");
         img.loading = "lazy";
         img.alt = item.title || "Création Atelier Lalylou";
         img.src = item.image || "";
+
         const copy = document.createElement("div");
         copy.className = "creation-item-copy";
+
         const title = document.createElement("h3");
         title.textContent = item.title || "Création Atelier Lalylou";
         copy.appendChild(title);
+
         if (item.description) {
           const description = document.createElement("p");
           description.textContent = item.description;
           copy.appendChild(description);
         }
+
         article.append(img, copy);
         grid.appendChild(article);
       });
-      galleryResults.replaceChildren(grid);
+
       const label = document.createElement("p");
       label.className = "gallery-status";
       label.textContent = headingText;
-      galleryResults.prepend(label);
+
+      galleryResults.replaceChildren(label, grid);
     }
 
-    categoryCards.forEach(card => {
+    categoryCards.forEach((card) => {
       card.addEventListener("click", () => showCreations(card.dataset.category));
-      card.addEventListener("keydown", e => {
+      card.addEventListener("keydown", (e) => {
         if (e.key === "Enter" || e.key === " ") {
           e.preventDefault();
           showCreations(card.dataset.category);
@@ -331,13 +352,23 @@
     });
 
     async function loadCreations() {
+      if (!galleryResults) return;
+      galleryResults.innerHTML = '<p class="gallery-status">Chargement des créations...</p>';
+
       try {
         const response = await fetch(CREATIONS_DATA_URL + "?v=" + Date.now());
         if (!response.ok) throw new Error("Fichier introuvable");
         const data = await response.json();
         allCreations = Array.isArray(data.items) ? data.items : [];
+
+        if (categoryCards.length > 0) {
+          showCreations(categoryCards[0].dataset.category);
+        } else {
+          galleryResults.innerHTML = "";
+        }
       } catch (err) {
         console.error(err);
+        galleryResults.innerHTML = '<p class="gallery-status">Impossible de charger les créations pour le moment.</p>';
       }
     }
 
@@ -345,6 +376,10 @@
   </script>
 </body>
 </html>
+
+
+  
+   
 
     
   
