@@ -48,14 +48,17 @@
     .section-head h2{font-size:clamp(34px,4vw,48px);margin:12px 0}
     .section-head p{color:var(--muted);margin:0}
     .intro-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:70px;align-items:center}
-    .round-mark{width:min(100%,350px);aspect-ratio:1;border-radius:50%;margin:auto;background:linear-gradient(145deg,#e8d9c3,#c6aa87);display:grid;place-items:center;position:relative;overflow:hidden}
-    .round-mark:before,.round-mark:after{content:"";position:absolute;width:130%;height:28px;background:#a77b54;border-radius:50%;transform:rotate(-28deg);opacity:.65}
-    .round-mark:before{top:36%}.round-mark:after{top:62%;background:#7d8b72;transform:rotate(22deg)}
-    .round-mark span{position:relative;z-index:1;font-family:var(--serif);font-size:36px;font-style:italic;color:#fff9ef;text-shadow:0 2px 8px #70563d;text-align:center;padding:20px}
+    .inspiration-mark{width:min(100%,350px);margin:0 auto;position:relative}
+    .inspiration-arc{position:absolute;z-index:2;inset:0;width:100%;height:100%;display:block;overflow:visible;pointer-events:none}
+    .inspiration-arc text{font-family:var(--serif);font-size:20px;font-style:italic;fill:var(--wood);letter-spacing:.3px}
+    .round-mark{width:100%;aspect-ratio:1;border-radius:50%;margin:auto;background:linear-gradient(145deg,#e8d9c3,#c6aa87),url("inspiration.jpg") center/cover no-repeat;position:relative;overflow:hidden;box-shadow:0 8px 24px rgba(67,49,32,.12)}
+    .cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+    @media(max-width:900px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:560px){.cards{grid-template-columns:1fr}}
     .intro-copy h2{font-size:clamp(34px,4vw,48px);margin:12px 0 20px}
     .intro-copy p{color:#706457}
     .signature{font-family:var(--serif);font-style:italic;font-size:25px;color:var(--wood);margin-top:24px}
-    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+    .cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
     .card{background:#f8f3eb;border:1px solid var(--line);padding:28px 25px;border-radius:5px;min-height:225px}
     .card .num{font-family:var(--serif);font-size:16px;color:var(--wood);font-style:italic}
     .card h3{font-size:27px;margin:16px 0 10px}
@@ -80,6 +83,14 @@
     .footer-tag{font-family:var(--serif);font-style:italic;color:#d9bd98}
 
     .category-card{cursor:pointer;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+    .category-card:focus-visible{outline:2px solid var(--sage-dark);outline-offset:3px}
+    .creation-item img{cursor:zoom-in}
+    .photo-lightbox{position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;padding:24px;background:rgba(31,25,20,.88)}
+    .photo-lightbox.is-open{display:flex}
+    .photo-lightbox img{display:block;max-width:min(92vw,1100px);max-height:82vh;object-fit:contain;border-radius:4px;box-shadow:0 16px 55px rgba(0,0,0,.35)}
+    .photo-lightbox button{position:absolute;top:18px;right:22px;border:1px solid rgba(255,255,255,.65);border-radius:50%;width:44px;height:44px;background:rgba(255,255,255,.12);color:white;font-size:28px;line-height:1;cursor:pointer}
+    .photo-lightbox p{position:absolute;bottom:12px;left:20px;right:20px;text-align:center;color:#fff;font-size:14px}
+    body.lightbox-open{overflow:hidden}
     .category-card:hover,.category-card:focus-visible{transform:translateY(-3px);border-color:var(--sage);box-shadow:var(--shadow);outline:none}
     .category-card[aria-pressed="true"]{border-color:var(--sage-dark);box-shadow:0 0 0 2px rgba(83,99,78,.16)}
     .gallery-results{margin-top:34px}
@@ -173,7 +184,13 @@
 
     <section class="section white" id="atelier">
       <div class="wrap intro-grid">
-        <div class="round-mark" aria-hidden="true"><span>La nature<br>comme source<br>d'inspiration</span></div>
+        <div class="inspiration-mark">
+          <svg class="inspiration-arc" viewBox="0 0 350 350" preserveAspectRatio="xMidYMid meet" role="img" aria-label="La nature comme source d'inspiration">
+            <defs><path id="inspirationTextArc" d="M -10,175 A 185,185 0 0,1 360,175" /></defs>
+            <text><textPath href="#inspirationTextArc" startOffset="50%" text-anchor="middle" textLength="385" lengthAdjust="spacingAndGlyphs">La nature comme source d'inspiration</textPath></text>
+          </svg>
+          <div class="round-mark" role="img" aria-label="Photo d'inspiration de l'Atelier Lalylou"></div>
+        </div>
         <div class="intro-copy">
           <div class="eyebrow">Bienvenue dans mon univers</div>
           <h2>Un atelier au fil du bois</h2>
@@ -189,32 +206,34 @@
         <div class="section-head">
           <div class="eyebrow">L'univers Lalylou</div>
           <h2>Des idées qui prennent forme</h2>
-          <p>Découvrez les différentes inspirations de l'atelier. Cette première galerie présente les familles de créations ; vos photos de réalisations pourront venir les illustrer.</p>
+          <p>Découvrez les différentes inspirations de l'atelier.</p>
         </div>
         <div class="cards">
-                  <div class="cards">
-          <article class="card category-card" data-category="lumiere" tabindex="0" role="button" aria-pressed="false">
+          <article class="card category-card" data-category="lumiere" role="button" tabindex="0" aria-pressed="false" aria-label="Afficher les créations Lumière">
             <div class="num">01 / Lumière</div>
             <h3>Lampes & luminaires</h3>
             <p>Des jeux de matières et de lumière pour créer une atmosphère douce et accueillante.</p>
           </article>
-          <article class="card category-card" data-category="decoration" tabindex="0" role="button" aria-pressed="false">
+          <article class="card category-card" data-category="decoration" role="button" tabindex="0" aria-pressed="false" aria-label="Afficher les créations Décoration">
             <div class="num">02 / Décoration</div>
             <h3>Objets décoratifs</h3>
             <p>Des pièces inspirées par les lignes naturelles du bois, pour une décoration pleine d'authenticité.</p>
           </article>
-          <article class="card category-card" data-category="divers" tabindex="0" role="button" aria-pressed="false">
+          <article class="card category-card" data-category="divers" role="button" tabindex="0" aria-pressed="false" aria-label="Afficher les créations Divers">
             <div class="num">03 / Divers</div>
             <h3>Créations occasionnelles</h3>
             <p>Des petits objets pour les évènements.</p>
           </article>
-          <article class="card category-card" data-category="evenements" tabindex="0" role="button" aria-pressed="false">
+          <article class="card category-card" data-category="evenements" role="button" tabindex="0" aria-pressed="false" aria-label="Afficher les évènements à venir">
             <div class="num">04 / Évènements à venir</div>
             <h3>Nos prochains rendez-vous</h3>
             <p>Retrouvez ici les prochaines dates et occasions de rencontrer l’Atelier Lalylou.</p>
           </article>
         </div>
-
+        <div class="gallery-results" id="galleryResults" aria-live="polite">
+          <p class="gallery-status">Choisissez une rubrique pour découvrir les créations.</p>
+        </div>
+      </div>
     </section>
 
     <section class="quote" id="demarche">
@@ -265,124 +284,120 @@
 
   <script>
     const EMAIL_ATELIER = "atelierlalylou@gmail.com";
-    const yearEl = document.getElementById("year");
-    if (yearEl) {
-      yearEl.textContent = new Date().getFullYear();
-    }
+    document.getElementById("year").textContent = new Date().getFullYear();
+    document.getElementById("contactForm").addEventListener("submit", function(e){
+      e.preventDefault();
+      const data = new FormData(this);
+      const subject = encodeURIComponent("Message depuis le site Atelier Lalylou");
+      const body = encodeURIComponent("Nom : " + data.get("name") + "\nE-mail : " + data.get("email") + "\n\n" + data.get("message"));
+      window.location.href = "mailto:" + EMAIL_ATELIER + "?subject=" + subject + "&body=" + body;
 
-    const contactForm = document.getElementById("contactForm");
-    if (contactForm) {
-      contactForm.addEventListener("submit", function (e) {
-        e.preventDefault();
-        const data = new FormData(this);
-        const subject = encodeURIComponent("Message depuis le site Atelier Lalylou");
-        const body = encodeURIComponent(
-          `Nom : ${data.get("name")}\nE-mail : ${data.get("email")}\n\n${data.get("message")}`
-        );
-        window.location.href = `mailto:${EMAIL_ATELIER}?subject=${subject}&body=${body}`;
-      });
-    }
+    });
 
-    const CREATIONS_DATA_URL = "content/creations.json";
+    // Galerie alimentée par le fichier content/creations.json.
+    const CREATIONS_DATA_URL = "https://raw.githubusercontent.com/atelierlalylou-tech/atelier-lalylou/main/content/creations.json";
     const galleryResults = document.getElementById("galleryResults");
     const categoryCards = Array.from(document.querySelectorAll(".category-card"));
     let allCreations = [];
 
     function showCreations(category) {
-      if (!galleryResults) return;
-
-      categoryCards.forEach((card) => {
+      categoryCards.forEach(card => {
         const selected = card.dataset.category === category;
         card.setAttribute("aria-pressed", selected ? "true" : "false");
       });
-
-      const items = allCreations.filter((item) => item.category === category);
-      const heading = categoryCards.find((card) => card.dataset.category === category);
-      const headingText = heading ? heading.querySelector("h3")?.textContent : "Les créations";
-
+      const items = allCreations.filter(item => item.category === category);
+      const heading = categoryCards.find(card => card.dataset.category === category);
+      const headingText = heading ? heading.querySelector(".num").textContent : "Les créations";
       if (!items.length) {
-        galleryResults.innerHTML = '<p class="gallery-status">Aucune photo pour cette rubrique pour le moment.</p>';
+        galleryResults.innerHTML = '<p class="gallery-status">Les photos de cette rubrique seront affichées ici dès qu’elles auront été ajoutées.</p>';
         return;
       }
-
       const grid = document.createElement("div");
       grid.className = "creation-grid";
-
-      items.forEach((item) => {
+      items.forEach(item => {
         const article = document.createElement("article");
         article.className = "creation-item";
-
         const img = document.createElement("img");
         img.loading = "lazy";
         img.alt = item.title || "Création Atelier Lalylou";
         img.src = item.image || "";
-
+        img.addEventListener("click", () => openPhoto(img.src, img.alt));
         const copy = document.createElement("div");
         copy.className = "creation-item-copy";
-
         const title = document.createElement("h3");
         title.textContent = item.title || "Création Atelier Lalylou";
         copy.appendChild(title);
-
         if (item.description) {
           const description = document.createElement("p");
           description.textContent = item.description;
           copy.appendChild(description);
         }
-
         article.append(img, copy);
         grid.appendChild(article);
       });
-
+      galleryResults.replaceChildren(grid);
       const label = document.createElement("p");
       label.className = "gallery-status";
       label.textContent = headingText;
-
-      galleryResults.replaceChildren(label, grid);
+      galleryResults.prepend(label);
     }
 
-    categoryCards.forEach((card) => {
+    // Ouverture des photos en grand, avec fermeture par la croix, le fond ou Échap.
+    const lightbox = document.createElement("div");
+    lightbox.className = "photo-lightbox";
+    lightbox.setAttribute("role", "dialog");
+    lightbox.setAttribute("aria-modal", "true");
+    lightbox.setAttribute("aria-label", "Photo agrandie");
+    const lightboxImage = document.createElement("img");
+    const closeLightbox = document.createElement("button");
+    closeLightbox.type = "button";
+    closeLightbox.setAttribute("aria-label", "Fermer la photo");
+    closeLightbox.textContent = "×";
+    const lightboxCaption = document.createElement("p");
+    lightbox.append(lightboxImage, closeLightbox, lightboxCaption);
+    document.body.appendChild(lightbox);
+
+    function openPhoto(src, alt) {
+      lightboxImage.src = src;
+      lightboxImage.alt = alt;
+      lightboxCaption.textContent = alt;
+      lightbox.classList.add("is-open");
+      document.body.classList.add("lightbox-open");
+      closeLightbox.focus();
+    }
+    function closePhoto() {
+      lightbox.classList.remove("is-open");
+      document.body.classList.remove("lightbox-open");
+      lightboxImage.removeAttribute("src");
+    }
+    closeLightbox.addEventListener("click", closePhoto);
+    lightbox.addEventListener("click", event => { if (event.target === lightbox) closePhoto(); });
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && lightbox.classList.contains("is-open")) closePhoto();
+    });
+
+    // Les encarts fonctionnent même si le fichier de photos n'est pas encore configuré.
+    categoryCards.forEach(card => {
       card.addEventListener("click", () => showCreations(card.dataset.category));
-      card.addEventListener("keydown", (e) => {
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
+      card.addEventListener("keydown", event => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
           showCreations(card.dataset.category);
         }
       });
     });
 
     async function loadCreations() {
-      if (!galleryResults) return;
-      galleryResults.innerHTML = '<p class="gallery-status">Chargement des créations...</p>';
-
       try {
         const response = await fetch(CREATIONS_DATA_URL + "?v=" + Date.now());
-        if (!response.ok) throw new Error("Fichier introuvable");
+        if (!response.ok) throw new Error("Fichier de créations introuvable");
         const data = await response.json();
         allCreations = Array.isArray(data.items) ? data.items : [];
-
-        if (categoryCards.length > 0) {
-          showCreations(categoryCards[0].dataset.category);
-        } else {
-          galleryResults.innerHTML = "";
-        }
-      } catch (err) {
-        console.error(err);
-        galleryResults.innerHTML = '<p class="gallery-status">Impossible de charger les créations pour le moment.</p>';
+      } catch (error) {
+        // Les encarts restent cliquables et expliquent que les photos seront ajoutées ensuite.
       }
     }
-
     loadCreations();
   </script>
 </body>
 </html>
-
-
-  
-   
-
-    
-  
-  
-      
-
