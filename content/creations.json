@@ -26,6 +26,12 @@
       "image": "images/creations/lampe-y.jpg",
       "description": "La lampe Y avec un jolis globe en forme de fleur",
       "title": "LAMPE Y"
+    },
+    {
+      "image": "/images/creations/portes-cles.jpg",
+      "category": "divers",
+      "title": "PORTES CLES",
+      "description": "Petits portes clés avec figurines en bois flotté et quelques perles"
     }
   ]
 }
