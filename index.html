@@ -398,6 +398,17 @@
       }
     }
     loadCreations();
+        fetch("/atelier-lalylou/content/inspiration.json?v=" + Date.now())
+      .then(response => response.json())
+      .then(data => {
+        const circle = document.querySelector(".round-mark");
+        if (circle && data.image) {
+          const imagePath = "/atelier-lalylou/" + data.image.replace(/^\/+/, "");
+          circle.style.backgroundImage =
+            'linear-gradient(145deg, rgba(232,217,195,.08), rgba(198,170,135,.08)), url("' + imagePath + '")';
+        }
+      })
+      .catch(error => console.warn("Photo d'inspiration non chargée", error));
   </script>
 </body>
 </html>
