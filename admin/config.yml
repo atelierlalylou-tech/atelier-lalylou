@@ -36,3 +36,14 @@ collections:
                 name: "description"
                 widget: "text"
                 required: false
+
+  - name: "inspiration"
+    label: "Photo du cercle – Inspiration"
+    files:
+      - name: "photo"
+        label: "Photo du cercle"
+        file: "content/inspiration.json"
+        fields:
+          - label: "Photo du cercle"
+            name: "image"
+            widget: "image"
