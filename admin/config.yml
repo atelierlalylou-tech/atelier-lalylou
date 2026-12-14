@@ -3,7 +3,7 @@ backend:
   turbo_site_id: 1fad6180-68bf-4729-8054-f47cd8b9cc1d
 
 media_folder: "images/creations"
-public_folder: "/images/creations"
+public_folder: "images/creations"
 
 collections:
   - name: "creations"
