@@ -320,7 +320,7 @@
         const img = document.createElement("img");
         img.loading = "lazy";
         img.alt = item.title || "Création Atelier Lalylou";
-        img.src = item.image || "";
+        img.src = item.image ? (item.image.startsWith("/") ? "/atelier-lalylou" + item.image : "/atelier-lalylou/" + item.image) : "";
         img.addEventListener("click", () => openPhoto(img.src, img.alt));
         const copy = document.createElement("div");
         copy.className = "creation-item-copy";
