@@ -62,6 +62,18 @@
       "category": "decoration",
       "image": "images/creations/papy-mamy.jpg",
       "description": "Personnages en bois flotté représentant un couple"
+    },
+    {
+      "title": "FEMME GUERRIERE",
+      "category": "decoration",
+      "description": "guerrière Massaï",
+      "image": "images/creations/femme-guerriere.jpg"
+    },
+    {
+      "title": "PECHEUR",
+      "category": "decoration",
+      "image": "images/creations/pecheur.jpg",
+      "description": "Homme assis sur un banc qui pêche"
     }
   ]
 }
