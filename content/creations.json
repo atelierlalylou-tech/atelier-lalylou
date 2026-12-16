@@ -50,6 +50,18 @@
       "category": "lumiere",
       "image": "images/creations/lampe-mosaïque.jpg",
       "description": "Lampe spot avec socle en mosaïque"
+    },
+    {
+      "title": "PENDENTIF CLOCHES (2)",
+      "category": "decoration",
+      "description": "Pendentif avec des perles et deux cloches fixés sur une branche de bois flotté",
+      "image": "images/creations/pendentifs-cloches-2.jpg"
+    },
+    {
+      "title": "PAPY & MAMY",
+      "category": "decoration",
+      "image": "images/creations/papy-mamy.jpg",
+      "description": "Personnages en bois flotté représentant un couple"
     }
   ]
 }
