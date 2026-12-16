@@ -74,6 +74,24 @@
       "category": "decoration",
       "image": "images/creations/pecheur.jpg",
       "description": "Homme assis sur un banc qui pêche"
+    },
+    {
+      "title": "GRAND MOCHE",
+      "category": "decoration",
+      "image": "images/creations/grand-moche.jpg",
+      "description": "Personnage avec grand nez rouge et yeux bleu"
+    },
+    {
+      "title": "BONNET ROUGE",
+      "category": "decoration",
+      "image": "images/creations/bonnet-rouge.jpg",
+      "description": "Personnage court sur pattes avec son bonnet rouge"
+    },
+    {
+      "title": "YEUX BLEU",
+      "category": "decoration",
+      "description": "Personnage court sur pattes avec de gros yeux bleu",
+      "image": "images/creations/yeux-bleu.jpg"
     }
   ]
 }
