@@ -92,6 +92,24 @@
       "category": "decoration",
       "description": "Personnage court sur pattes avec de gros yeux bleu",
       "image": "images/creations/yeux-bleu.jpg"
+    },
+    {
+      "category": "divers",
+      "image": "images/creations/pt-givre-sur-luge.jpg",
+      "title": "P'TI GIVRES SUR LUGE",
+      "description": "Petit bonhomme faisant de la luge (possibilité de l'accrocher dans le sapin de noël)"
+    },
+    {
+      "category": "divers",
+      "image": "images/creations/anges-assis-pti-noël.jpg",
+      "title": "ANGES ASSIS & P'TI NOËL",
+      "description": "Personnages pouvant décorer le sapin de noël "
+    },
+    {
+      "title": "FLOC A SKI",
+      "category": "divers",
+      "image": "images/creations/floc-a-ski.jpg",
+      "description": "petite décoration pour noël"
     }
   ]
 }
