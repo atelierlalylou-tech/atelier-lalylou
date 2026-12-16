@@ -38,6 +38,12 @@
       "category": "decoration",
       "title": "PENDENTIF CLOCHES (1)",
       "description": "Pendentif avec des perles et deux cloches  fixés sur une branche de bois flotté"
+    },
+    {
+      "title": "LAMPE ECORCE",
+      "category": "lumiere",
+      "image": "images/creations/lampe-ecorse.jpg",
+      "description": "Lampe avec écorce sur le pied et abat-jour noir et or"
     }
   ]
 }
