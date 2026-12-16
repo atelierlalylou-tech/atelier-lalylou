@@ -44,6 +44,12 @@
       "category": "lumiere",
       "image": "images/creations/lampe-ecorse.jpg",
       "description": "Lampe avec écorce sur le pied et abat-jour noir et or"
+    },
+    {
+      "title": "LAMPE MOSAÏQUE",
+      "category": "lumiere",
+      "image": "images/creations/lampe-mosaïque.jpg",
+      "description": "Lampe spot avec socle en mosaïque"
     }
   ]
 }
